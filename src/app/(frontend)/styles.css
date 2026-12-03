@@ -1,0 +1,1595 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+
+/* Self-hosted Source Serif 4 — Latin range minus U+00AB and U+00BB so the
+   guillemets used as Khmer quotation marks fall through to the Khmer
+   Content face and stay visually consistent with surrounding script. */
+
+@font-face {
+  font-family: 'Content';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/content/Content-Regular.ttf') format('truetype');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Content';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/content/Content-Bold.ttf') format('truetype');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Bayon';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/bayon/Bayon-Regular.ttf') format('truetype');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Nokora';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/nokora/Nokora-Variable.ttf') format('truetype');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'Lilita One';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lilita-one/LilitaOne-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Roboto';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/roboto/Roboto-Regular.ttf') format('truetype');
+}
+
+:root {
+  --font-content: 'Content';
+  --font-bayon: 'Bayon';
+  --font-nokora: 'Nokora';
+  --font-lilita-one: 'Lilita One';
+  --font-roboto: 'Roboto';
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: local('Source Serif 4'), url('/fonts/source-serif-4/regular.woff2') format('woff2');
+  unicode-range: U+0000-00AA, U+00AC-00BA, U+00BC-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Source Serif 4 Italic'), url('/fonts/source-serif-4/italic.woff2') format('woff2');
+  unicode-range: U+0000-00AA, U+00AC-00BA, U+00BC-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched Khmer fallbacks. While Bayon/Content (font-display: swap)
+   download, Khmer text renders in the local system Khmer font. These overrides
+   force that fallback to occupy the SAME line box (and, for Noto, the same glyph
+   width) as the web font, so the swap doesn't reflow the text above the hero —
+   the cause of the CLS ~0.18 the hero figure was logging. The line-box match
+   (ascent/descent overrides) holds for any local font; size-adjust (width) is
+   tuned to Noto Sans Khmer, the Android system font for the Cambodia audience.
+   Values computed from each font's actual Khmer-block glyph metrics. Bayon and
+   Content share the same vertical metrics (ascent 2500 / descent 1200 / em 2048)
+   and differ only in Khmer glyph width, hence two faces with the same overrides
+   but different size-adjust. local() list is ordered best-tuned-first; if a
+   device has none, the family is empty and the stack simply falls through. */
+@font-face {
+  font-family: 'Bayon-fallback';
+  src: local('Noto Sans Khmer'), local('Khmer Sangam MN'), local('Leelawadee UI'), local('Khmer OS');
+  size-adjust: 93.3%;
+  ascent-override: 130.9%;
+  descent-override: 62.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Content-fallback';
+  src: local('Noto Sans Khmer'), local('Khmer Sangam MN'), local('Leelawadee UI'), local('Khmer OS');
+  size-adjust: 107.9%;
+  ascent-override: 113.1%;
+  descent-override: 54.3%;
+  line-gap-override: 3%;
+}
+
+:root {
+  --editorial-page: #ffffff;
+  --editorial-surface: #ffffff;
+  --editorial-foreground: #000000;
+  --editorial-muted: #666666;
+  --editorial-muted-light: #999999;
+  --editorial-accent: #3c624c;
+  --editorial-accent-dark: #294435;
+  --editorial-hot: #ff0036;
+  --editorial-popular: #ff577b;
+  --editorial-trending: #bf0029;
+  --editorial-footer: #f2f2f2;
+  --editorial-content-width: 1182px;
+  --editorial-gutter: 30px;
+  /* Side margin between the shell and the viewport edge.
+     Steps up at xl/2xl/3xl below so that as the shell widens the content
+     keeps a visible breathing margin against the white surface. */
+  --editorial-shell-inset: 20px;
+
+  --background: var(--editorial-surface);
+  --foreground: var(--editorial-foreground);
+  --muted: #f2f2f2;
+  --muted-foreground: var(--editorial-muted);
+  --border: #e2e2e2;
+  --card: var(--editorial-surface);
+  --card-foreground: var(--editorial-foreground);
+  --primary: var(--editorial-accent);
+  --primary-foreground: #ffffff;
+  --accent: #f6f6f6;
+  --accent-foreground: var(--editorial-foreground);
+  --ring: var(--editorial-accent);
+  --radius: 0.125rem;
+}
+
+/* Shell scales up at xl/2xl/3xl so 2K/4K viewports don't strand content in a
+   narrow column. Step values keep aspect ratio of inner article+sidebar grid
+   and the ~68ch prose comfort zone. The 3xl breakpoint also unlocks Tailwind
+   `3xl:` variants below (declared in @theme inline). */
+@media (min-width: 1280px) {
+  :root {
+    --editorial-content-width: 1240px;
+    --editorial-shell-inset: 32px;
+  }
+}
+@media (min-width: 1536px) {
+  :root {
+    --editorial-content-width: 1380px;
+    --editorial-shell-inset: 48px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --editorial-content-width: 1560px;
+    --editorial-shell-inset: 64px;
+  }
+}
+
+@theme inline {
+  /* Custom 3xl breakpoint for ultrawide / 4K — Tailwind v4 only ships
+     sm..2xl by default. Used by the article grid and homepage feed. */
+  --breakpoint-3xl: 1920px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+
+  /* UI sans: Roboto handles Latin (proper sans metrics, no Khmer glyphs)
+     so Khmer characters fall through to Content. Without this Latin runs
+     in tags/bylines/share buttons render in Content's Latin glyphs, which
+     are oversized relative to Content's Khmer. */
+  --font-sans: var(--font-roboto), var(--font-content), 'Content-fallback', sans-serif;
+  /* Body serif: Source Serif 4 covers Latin (its @font-face above explicitly
+     omits U+00AB and U+00BB, so the guillemets used as Khmer quotation marks
+     stay in Content). Khmer characters fall through to Content as well. */
+  --font-serif: 'Source Serif 4', var(--font-content), 'Content-fallback', var(--font-roboto), serif;
+  /* Headings: Lilita One renders Latin display weight; Khmer characters
+     fall through to Bayon (the heavy Khmer display face the user wants for
+     titles). Content stays only as a final glyph-coverage net. */
+  --font-display: var(--font-lilita-one), var(--font-bayon), 'Bayon-fallback', var(--font-content), sans-serif;
+  --font-label: var(--font-nokora), var(--font-roboto), sans-serif;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    text-rendering: optimizeLegibility;
+    background: var(--editorial-page);
+  }
+  body {
+    background-color: var(--editorial-page);
+    color: var(--foreground);
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.55;
+    font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: var(--font-display);
+    /* Bayon (the Khmer face in --font-display) only ships at weight 400.
+       Lock everything that uses --font-display to 400 and disable font
+       synthesis so browsers never fake a heavier weight. NEVER use weight
+       700 with .font-display / Bayon — it always renders awful. */
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0;
+    word-break: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.14;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  time,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  /* Subtle 1px outline on images for depth that adapts to theme */
+  img {
+    outline: 1px solid rgba(0, 0, 0, 0.08);
+    outline-offset: -1px;
+  }
+  body > main {
+    background: var(--editorial-surface);
+  }
+}
+
+/* Tighter prose tuned for editorial body text */
+@layer components {
+  .editorial-shell {
+    /* Shell inset doubles to leave equal margins on both sides. The variable
+       steps up at xl/2xl/3xl so wide viewports get a more deliberate frame
+       without the content feeling glued to the edge. */
+    width: min(
+      calc(100% - (var(--editorial-shell-inset) * 2)),
+      var(--editorial-content-width)
+    );
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  /* Full-bleed below md so the swipeable carousel touches both screen
+     edges; switches to the standard centered shell at md+ where 6 tiles
+     fit in a single row without needing to scroll. The strip never wraps
+     into two rows — it's horizontal-scroll or single-row, nothing else. */
+  .editorial-strip-shell {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  @media (min-width: 768px) {
+    .editorial-strip-shell {
+      width: min(
+        calc(100% - (var(--editorial-shell-inset) * 2)),
+        var(--editorial-content-width)
+      );
+      margin-inline: auto;
+    }
+  }
+
+  /* Cancels the parent shell's mobile inset so image-heavy sections (hero
+     featured + 3-up secondary tiles) bleed corner-to-corner on phones, the
+     same way the top-stories strip does. Restored to the normal shell width
+     at sm+. Text cards keep the shell inset — they need the breathing room
+     that images don't. */
+  .editorial-bleed-mobile {
+    margin-inline: calc(var(--editorial-shell-inset) * -1);
+  }
+  @media (min-width: 640px) {
+    .editorial-bleed-mobile {
+      margin-inline: 0;
+    }
+  }
+
+  .font-label {
+    font-family: var(--font-label);
+  }
+
+  .editorial-section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .editorial-section-title::before {
+    content: '';
+    display: block;
+    width: 0.45rem;
+    height: 1.35rem;
+    background: var(--primary);
+    box-shadow: 0.45rem 0 0 0 color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+
+  /* Post header.
+     Khmer has no upper/lower case and letter-spacing breaks the joining of
+     coengs (subscripts), so Khmer-bearing labels render at their natural
+     cadence. The single primary category sits on top in colour as the
+     eyebrow. */
+  .post-category-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .post-primary-category {
+    position: relative;
+    font-family: var(--font-label);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--primary);
+    transition: color 200ms ease;
+  }
+  .post-primary-category::after {
+    /* Editorial underline that draws on hover. Khmer can't use small-caps
+       letterforms for emphasis, so a precise rule line carries the weight. */
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .post-primary-category:hover {
+    color: var(--editorial-accent-dark, #294435);
+  }
+  .post-primary-category:hover::after {
+    transform: scaleX(1);
+  }
+  .post-secondary-category {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-label);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: color-mix(in oklab, var(--foreground) 55%, transparent);
+    transition: color 200ms ease;
+  }
+  .post-secondary-category::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin-right: 1rem;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--foreground) 28%, transparent);
+  }
+  .post-secondary-category:hover {
+    color: var(--primary);
+  }
+
+  .post-title {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 400;
+    /* Bayon's tall Khmer glyphs (with stacked subscripts) need much more
+       leading than Latin display fonts — 1.45 stops the coengs of one line
+       from clipping the bodies of the next. */
+    line-height: 1.45;
+    color: var(--foreground);
+    /* Ceiling raised so Bayon has room to breathe on 2K/4K — caps near
+       3.2rem rather than 2.85rem so the headline doesn't feel small inside
+       the wider 2xl/3xl shell. */
+    font-size: clamp(1.85rem, 1.25rem + 1.7vw, 3.2rem);
+  }
+
+  .post-subtitle {
+    /* Latin first so punctuation renders in Roboto (clean Latin metrics);
+       Khmer falls through to Content. Literal fallbacks are a safety net for
+       when --font-roboto / --font-content aren't reaching this element through
+       the cascade. (Was Poppins — dropped sitewide to kill its 39KB Devanagari
+       subset, which Khmer zero-width joiners were triggering.) */
+    margin-top: 0.65rem;
+    font-family:
+      var(--font-roboto, 'Roboto'),
+      var(--font-content, 'Noto Sans Khmer'),
+      'Content-fallback',
+      sans-serif;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    font-weight: 400;
+    line-height: 1.45;
+    color: color-mix(in oklab, var(--foreground) 50%, var(--muted-foreground));
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  }
+  .post-excerpt {
+    /* Same Latin-first stack as .post-subtitle / .pick-card__title so
+       mixed Khmer + Latin excerpts get clean Roboto punctuation while
+       Khmer chars fall through to Content per-glyph. Literal fallbacks
+       inside var() rescue us if the Next.js font variables aren't
+       reaching this element through the cascade. */
+    margin-top: 1rem;
+    font-family:
+      var(--font-roboto, 'Roboto'),
+      var(--font-content, 'Noto Sans Khmer'),
+      'Content-fallback',
+      sans-serif;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+
+  /* Byline row — avatar + "by Name • date" on left, views + comments on
+     right. The anchor row ties the header to the article
+     body. */
+  .post-byline-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.4rem;
+    margin-top: 1.5rem;
+    padding-block: 1rem;
+    border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--muted-foreground);
+  }
+  .post-byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .post-byline-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 9999px;
+    background: linear-gradient(
+      140deg,
+      var(--primary) 0%,
+      var(--editorial-accent-dark, #294435) 100%
+    );
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+  }
+  .post-byline-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    line-height: 1.4;
+  }
+  .post-byline-label {
+    color: var(--muted-foreground);
+  }
+  .post-byline-name {
+    color: var(--foreground);
+    font-weight: 700;
+  }
+  .post-byline-name a {
+    color: inherit;
+    transition: color 200ms ease;
+  }
+  .post-byline-name a:hover {
+    color: var(--primary);
+  }
+  .post-byline-sep {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin-inline: 0.35rem 0.2rem;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--foreground) 28%, transparent);
+    align-self: center;
+  }
+  .post-byline-date {
+    color: var(--muted-foreground);
+  }
+  .post-byline-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    color: var(--muted-foreground);
+  }
+  .post-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    line-height: 1;
+  }
+  .post-stat .meta-icon {
+    color: color-mix(in oklab, var(--foreground) 50%, transparent);
+  }
+  .post-stat-value {
+    color: var(--foreground);
+    font-family: var(--font-bayon), var(--font-display);
+    font-weight: 400;
+    font-size: 1.2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .post-stat-label {
+    color: var(--muted-foreground);
+    font-size: 0.92em;
+  }
+  .post-stat-reading-time {
+    color: var(--muted-foreground);
+  }
+
+  /* Featured image — clean, full-bleed in column (no decorative frame) */
+  .post-featured-figure {
+    margin-top: 2rem;
+  }
+  .post-featured-caption {
+    margin-top: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+
+  /* Share bar — punchy red count, prominent filled buttons */
+  .share-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+    font-family: var(--font-sans);
+  }
+  .share-bar__count {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.15rem;
+    padding-right: 0.95rem;
+    font-family: var(--font-content), var(--font-sans);
+  }
+  .share-bar__count-prefix {
+    font-size: 0.82rem;
+    color: var(--muted-foreground);
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .share-bar__count-line {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0;
+  }
+  .share-bar__count-num {
+    font-family: var(--font-bayon), var(--font-display);
+    font-size: clamp(2.2rem, 1.6rem + 1.6vw, 2.8rem);
+    font-weight: 400;
+    line-height: 0.92;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .share-bar__count-label {
+    font-size: 0.92rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .share-bar__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .share-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 3.2rem;
+    padding-inline: 1.1rem;
+    border-radius: 0.2rem;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow:
+      0 1px 0 0 rgba(0, 0, 0, 0.04) inset,
+      0 1px 2px rgba(0, 0, 0, 0.06);
+    transition:
+      transform 180ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 180ms ease,
+      filter 180ms ease,
+      background-color 180ms ease;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .share-btn::after {
+    /* Subtle shine on hover — magazine-button feel */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(0, 0, 0, 0.08) 100%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+  .share-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow:
+      0 1px 0 0 rgba(0, 0, 0, 0.04) inset,
+      0 4px 10px rgba(0, 0, 0, 0.12);
+  }
+  .share-btn:hover::after {
+    opacity: 1;
+  }
+  .share-btn:active {
+    transform: translateY(0);
+    box-shadow:
+      0 1px 0 0 rgba(0, 0, 0, 0.04) inset,
+      0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  .share-btn--facebook {
+    background: #3b5998;
+  }
+  .share-btn--x {
+    /* Match Facebook's tonal weight — X is now black-branded, so a solid
+       dark gray reads the same perceptual lightness as the Facebook blue
+       (#3b5998 ≈ 34% luminance) instead of the old saturated Twitter blue. */
+    background: #4a4a4a;
+  }
+  .share-btn--ghost {
+    flex: 0 0 auto;
+    width: 3.1rem;
+    height: 3.1rem;
+    padding: 0;
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .share-btn--ghost:hover {
+    background: color-mix(in oklab, var(--muted) 60%, var(--primary) 25%);
+    color: var(--primary);
+    filter: none;
+  }
+  .share-btn__label {
+    line-height: 1;
+    white-space: nowrap;
+  }
+  /* The +2px nudge only applies to the Khmer "ចែករំលែក" prefix — Khmer
+     glyphs sit high in their line-box so they need the push down to match
+     the icon. The Latin "Facebook" label already aligns naturally, so it
+     stays at 0 translate. */
+  .share-btn__label--khmer {
+    transform: translateY(2px);
+  }
+  .share-btn__icon {
+    display: block;
+    flex-shrink: 0;
+    align-self: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    /* Khmer glyphs sit high in their line-box, leaving a visible gap
+       below them. translate + margin-bottom together pull the icon up to
+       match the Khmer optical centre exactly. */
+    transform: translateY(2px);
+    margin-bottom: 5px;
+  }
+  .share-btn__icon--x {
+    /* The X glyph reads thinner than Facebook's filled "f" — bumping its
+       size keeps the two buttons feeling weight-matched. */
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+  /* The share-icon sits in front of the count on mobile only; on desktop
+     the wordy "ចែករំលែក 6,395 ដង" layout reads fine without it. */
+  .share-bar__count-icon {
+    display: none;
+  }
+
+  /* Mobile article rhythm — tighten the vertical spacing between every
+     element from the header down to the article body so the page above the
+     fold doesn't strand whitespace between heading, byline, share bar, and
+     featured image. Desktop spacing (the editorial breathing room) is
+     untouched. */
+  @media (max-width: 640px) {
+    .post-subtitle {
+      margin-top: 0.35rem;
+    }
+    .post-excerpt {
+      margin-top: 0.6rem;
+    }
+    .post-byline-row {
+      margin-top: 0.85rem;
+      padding-block: 0.6rem;
+      gap: 0.55rem 1rem;
+    }
+    .post-featured-figure {
+      margin-top: 0.9rem;
+    }
+    .post-featured-caption {
+      margin-top: 0.4rem;
+    }
+    /* Drop the gap between the featured image and the article body —
+       readers want the lead paragraph to land right after the photo, not
+       three rems of white. */
+    .prose-article {
+      margin-top: 1.1rem !important;
+    }
+  }
+
+  /* Mobile share-bar.
+     Collapse the desktop "big number on left, full-width buttons on right"
+     layout into a single horizontal row of: [icon] number │ [F] [X] [copy].
+     Word labels (ចែករំលែក / ដង) are hidden to leave icon + number, matching
+     the byline's view/comment treatment below. The Khmer "ចែករំលែក" prefix
+     inside each button is hidden too — the count already names the action,
+     so repeating it on every button just chews up horizontal space. */
+  @media (max-width: 640px) {
+    .share-bar {
+      align-items: center;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+    /* Share count: icon + number paired so they read as one orange glyph.
+       The trick to clean alignment without optical-shift hacks:
+       - Both children render in their own fixed-height flex boxes
+         (`inline-flex` + matched height + `align-items: center`) so each
+         glyph is hard-centered inside an equal-sized container.
+       - The outer `.share-bar__count` then aligns those boxes by `center`,
+         which collapses to a pixel-perfect match because the boxes share
+         the same total height. No `transform: translateY` needed.
+       - Khmer numerals ("0" through "9") sit higher in their line-box than
+         Roboto Latin digits, so we use the Sans face (Roboto first, Content
+         fallback) — Roboto's cap-height matches the Lucide icon's optical
+         centre exactly. */
+    .share-bar__count {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.4rem;
+      padding-right: 0.7rem;
+      border-right: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .share-bar__count-icon {
+      display: block;
+      width: 1.05rem;
+      height: 1.05rem;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .share-bar__count-prefix,
+    .share-bar__count-label {
+      display: none;
+    }
+    .share-bar__count-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.05rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--primary);
+    }
+    .share-bar__buttons {
+      gap: 0.4rem;
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+    .share-btn {
+      height: 2.8rem;
+      font-size: 0.88rem;
+      padding-inline: 0.75rem;
+      gap: 0.4rem;
+    }
+    .share-btn__label--khmer {
+      display: none;
+    }
+    .share-btn--ghost {
+      width: 2.8rem;
+      height: 2.8rem;
+    }
+
+    /* Byline view-count: same icon+number pairing pattern as the share
+       count — both children sit in matched-height inline-flex boxes that
+       hard-center on the row, so alignment is pixel-perfect without any
+       transform shimming. */
+    .post-stat-label {
+      display: none;
+    }
+    .post-stat {
+      gap: 0.4rem;
+      line-height: 1;
+      align-items: center;
+    }
+    .post-stat .meta-icon {
+      /* SVG: keep block-level so Tailwind preflight's `vertical-align:
+         middle` continues to hold; explicit dimensions match the value
+         box height for a clean center alignment. */
+      display: block;
+      width: 1.05rem;
+      height: 1.05rem;
+      flex-shrink: 0;
+    }
+    .post-stat-value {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 1.05rem;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1;
+      color: color-mix(in oklab, var(--foreground) 55%, transparent);
+    }
+  }
+  /* Very narrow phones (≤360px) — drop the "Facebook" wordmark too so all
+     three actions fit without the wordmark getting clipped. */
+  @media (max-width: 360px) {
+    .share-btn--facebook .share-btn__label:not(.share-btn__label--khmer) {
+      display: none;
+    }
+    .share-btn--facebook,
+    .share-btn--x {
+      padding-inline: 0;
+      gap: 0;
+    }
+  }
+
+  /* Reaction bar tiles. On mobile we squeeze all 5 reactions into a single
+     row (grid-cols 5) with proportionally smaller emoji/count/label so the
+     reader gets the whole spread without scrolling or wrapping; from ≥sm we
+     restore the spacious magazine-style tiles. */
+  /* Mobile uses flex with `flex: 1 1 0` + `min-width: 0` because CSS Grid
+     `minmax(0,1fr)` still bumped each track to fit `min-content` of the
+     Khmer label, overflowing the article column. Flex shrink past content
+     is the most reliable way to force five equal-width tiles in <=390px. */
+  .reaction-grid {
+    display: flex;
+    gap: 0.3rem;
+    width: 100%;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .reaction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+      gap: 0.75rem;
+    }
+  }
+
+  .reaction-tile {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    text-align: center;
+    font-family: var(--font-sans);
+    border-radius: 0.25rem;
+    transition: transform 200ms ease, opacity 200ms ease;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .reaction-tile {
+      flex: 0 1 auto;
+    }
+  }
+  .reaction-tile:hover {
+    transform: translateY(-2px);
+  }
+  .reaction-tile:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .reaction-tile:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .reaction-tile__emoji {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    line-height: 1;
+    font-size: clamp(1.65rem, 1.2rem + 1.6vw, 3rem);
+    transition: transform 200ms ease;
+  }
+  .reaction-tile:hover .reaction-tile__emoji {
+    transform: scale(1.06);
+  }
+  .reaction-tile__count {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.4rem;
+    border-radius: 0.2rem;
+    background: var(--muted);
+    color: var(--foreground);
+    font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.85rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .reaction-tile__label {
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.3rem;
+    border-radius: 0.2rem;
+    background: color-mix(in oklab, var(--muted) 90%, transparent);
+    color: var(--foreground);
+    font-weight: 600;
+    line-height: 1.15;
+    transition: background-color 200ms ease, color 200ms ease;
+    font-size: clamp(0.62rem, 0.55rem + 0.25vw, 1.05rem);
+    /* Khmer can't hyphenate, but break-word lets long labels wrap rather
+       than blow out the tile width on tiny screens. */
+    word-break: break-word;
+  }
+  .reaction-tile:hover .reaction-tile__label {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  /* Vote box — "តើអ្នកគិតយ៉ាងណា?" with a score chip flanked by two large
+     outlined thumb buttons. Mirrors the magazine "What do you think?" block
+     where the score is the hero and the votes are easy targets either side. */
+  .vote-box {
+    border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+    padding-block: 1.25rem 1.5rem;
+    font-family: var(--font-sans);
+  }
+  .vote-box__heading {
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem);
+    line-height: 1.2;
+    color: var(--foreground);
+    margin-bottom: 1rem;
+  }
+  .vote-box__row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .vote-thumb {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.6rem;
+    padding: 0.6rem 1rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklab, var(--foreground) 5%, transparent);
+    color: var(--foreground);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .vote-thumb:hover {
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+    color: var(--primary);
+  }
+  .vote-thumb:active {
+    transform: translateY(1px);
+  }
+  .vote-thumb:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .vote-thumb:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  .vote-thumb--active {
+    background: color-mix(in oklab, var(--primary) 18%, transparent);
+    color: var(--primary);
+  }
+  .vote-thumb__icon {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+  .vote-box__score {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 5rem;
+    padding-inline: 1.1rem;
+    line-height: 1;
+    text-align: center;
+  }
+  .vote-box__score-num {
+    font-family: var(--font-bayon), var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.55rem, 1.3rem + 0.7vw, 1.9rem);
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+  .vote-box__score-label {
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+    letter-spacing: 0.02em;
+  }
+  .vote-box__status {
+    margin-top: 0.65rem;
+    min-height: 1.1rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+  }
+
+  /* Sidebar "កុំខកខាន" — refined ranked editorial list */
+  .pick-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--foreground);
+  }
+  .pick-eyebrow > h2 {
+    white-space: nowrap;
+  }
+  .pick-eyebrow__rule {
+    flex: 1;
+    height: 1px;
+    background: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+
+  .pick-list {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .pick-card {
+    position: relative;
+    display: block;
+    text-align: center;
+  }
+  .pick-card__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--muted);
+  }
+  .pick-card__media img {
+    transition: transform 600ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .pick-card:hover .pick-card__media img {
+    transform: scale(1.04);
+  }
+  .pick-card__badge {
+    position: absolute;
+    top: -0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.4rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    box-shadow: 0 1px 2px color-mix(in oklab, black 25%, transparent);
+  }
+  .pick-card__title {
+    /* Latin first so punctuation ("?", ",", parens) gets a clean Latin face;
+       Khmer glyphs fall through to the content face. The literal "Roboto"
+       fallback inside var() is a safety net — if the Next.js-scoped
+       --font-roboto isn't reaching this element, the browser still tries
+       a system-installed Roboto before bailing to sans-serif. */
+    font-family:
+      var(--font-roboto, 'Roboto'),
+      var(--font-content, 'Noto Sans Khmer'),
+      'Content-fallback',
+      sans-serif;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    font-weight: 600;
+    line-height: 1.5;
+    /* Scale modestly with viewport — sidebar widens at xl/2xl, so the title
+       size grows in lockstep instead of looking dwarfed by the larger image. */
+    font-size: clamp(0.95rem, 0.88rem + 0.18vw, 1.08rem);
+    color: var(--foreground);
+    margin-top: 0.95rem;
+    transition: color 200ms ease;
+  }
+  .pick-card:hover .pick-card__title {
+    color: var(--primary);
+  }
+
+  /* Skip layout/paint of below-the-fold sections until they're scrolled near.
+     Cuts the initial Layout cost (~796ms in a Slow-4G trace) so the
+     above-the-fold LCP text paints sooner, WITHOUT removing the content from
+     the SSR HTML — SEO and hydration are unchanged. contain-intrinsic-size uses
+     the `auto` keyword so the browser remembers each section's real height after
+     first render; 600px is only the initial estimate (keeps CLS at 0). Do NOT
+     put this on sticky elements (e.g. the sidebar) — content-visibility breaks
+     position: sticky. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+
+  .prose-article {
+    font-family: var(--font-serif);
+    color: #3a3a3a;
+    font-size: clamp(1.1rem, 1rem + 0.32vw, 1.24rem);
+    /* Khmer benefits from slightly tighter leading than 1.95 — coengs still
+       breathe at 1.85 and the page feels less stretched. */
+    line-height: 1.85;
+  }
+  /* Paragraph rhythm. Lexical wraps everything in `.payload-richtext`, so
+     a `> * + *` selector on `.prose-article` alone matches nothing — we
+     have to descend one level. */
+  .prose-article > * + *,
+  .prose-article .payload-richtext > * + * {
+    margin-top: 1.05em;
+  }
+  .prose-article > p:first-of-type,
+  .prose-article .payload-richtext > p:first-of-type {
+    /* Lead paragraph — slightly larger and darker so the article opens with
+       weight, mirroring editorial print conventions. */
+    font-size: 1.08em;
+    line-height: 1.78;
+    color: #2c2c2c;
+  }
+  .prose-article .article-continuation > p:first-of-type {
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+  /* Body text fills the article column at every viewport — the column itself
+     widens at xl/2xl/3xl, so we let column geometry govern line length rather
+     than capping at a fixed character count. Khmer reads without word-spaces,
+     so the usual 65-75ch comfort range doesn't translate one-to-one. */
+  .prose-article p,
+  .prose-article ul,
+  .prose-article ol,
+  .prose-article blockquote {
+    max-width: none;
+  }
+  .prose-article h2,
+  .prose-article h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    color: var(--foreground);
+    line-height: 1.32;
+    letter-spacing: -0.005em;
+  }
+  .prose-article h2 {
+    font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2.05rem);
+    position: relative;
+    padding-top: 0.4em;
+  }
+  .prose-article h2::before {
+    content: '';
+    display: block;
+    width: 2.25rem;
+    height: 3px;
+    background: var(--primary);
+    margin-bottom: 0.55em;
+  }
+  .prose-article h3 {
+    font-size: clamp(1.3rem, 1.1rem + 0.55vw, 1.65rem);
+  }
+  .prose-article a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    transition: text-decoration-thickness 200ms ease, text-decoration-color 200ms ease;
+  }
+  .prose-article a:hover {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--primary);
+  }
+  .prose-article blockquote {
+    position: relative;
+    border-left: 3px solid var(--primary);
+    padding: 0.4em 0 0.4em 1.5rem;
+    margin-block: 1.5em;
+    font-style: italic;
+    color: var(--foreground);
+    font-size: 1.08em;
+    line-height: 1.7;
+  }
+  .prose-article blockquote::before {
+    content: '"';
+    position: absolute;
+    left: 0.45rem;
+    top: -0.35em;
+    font-family: var(--font-display);
+    font-size: 3em;
+    line-height: 1;
+    color: color-mix(in oklab, var(--primary) 22%, transparent);
+    pointer-events: none;
+  }
+  .prose-article code {
+    font-family: var(--font-sans);
+    background-color: var(--muted);
+    padding: 0.125em 0.375em;
+    border-radius: 0.25rem;
+    font-size: 0.9em;
+  }
+  .prose-article img {
+    border-radius: var(--radius);
+    margin-block: 1.75em;
+    /* Body images render at their natural aspect ratio — no auto-cropping. */
+    max-width: 100%;
+    height: auto;
+    width: auto;
+    box-shadow: 0 1px 0 0 color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+  .prose-article figure.image-with-caption {
+    margin-block: 1.75em;
+  }
+  .prose-article figure.image-with-caption img {
+    margin-block: 0;
+  }
+  .prose-article figure.image-with-caption figcaption {
+    margin-top: 0.85rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--primary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+  /* Dropcap rendered as a large opening glyph, kept on its own line so the
+     stylised character doesn't disrupt Khmer line wrapping in the paragraph
+     above. */
+  /* Inline Bible verse references (legacy [biblegateway] shortcode + future
+     authored references) — small caps, ringed for emphasis. */
+  .prose-article a.bible-ref {
+    font-family: var(--font-sans);
+    font-size: 0.85em;
+    padding: 0.05em 0.4em;
+    border-radius: 4px;
+    background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+    color: var(--primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .prose-article a.bible-ref:hover {
+    background-color: color-mix(in oklab, var(--primary) 14%, transparent);
+    text-decoration: underline;
+  }
+  .prose-article .dropcap {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--primary);
+    margin: 0.06em 0.22em 0 0;
+    padding: 0;
+  }
+  .prose-article .dropcap + p {
+    margin-top: 0;
+  }
+  /* The «» rendered by the `khmer-quote` span (see post-content.tsx) sit
+     in Content's Latin glyphs, which print very heavy at body weight.
+     Drop them down and lift them slightly so they read as light quotation
+     marks rather than bold blocks. */
+  .khmer-quote {
+    font-size: 0.72em;
+    vertical-align: 0.18em;
+    line-height: 1;
+    font-weight: 400;
+    color: inherit;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --editorial-shell-inset: 12px;
+  }
+}
+@media (max-width: 380px) {
+  /* Tiny phones (≤380px) — pull margin in further so content reads at full
+     width on small Khmer-script screens where every character counts. */
+  :root {
+    --editorial-shell-inset: 8px;
+  }
+}
+
+/* Subtle staggered enter animation for content blocks */
+@layer utilities {
+  .stagger-in {
+    animation: stagger-in 0.7s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .stagger-in-delay-1 {
+    animation-delay: 80ms;
+  }
+  .stagger-in-delay-2 {
+    animation-delay: 180ms;
+  }
+  .stagger-in-delay-3 {
+    animation-delay: 280ms;
+  }
+}
+
+/* Start at opacity 0.1 (not 0), not for looks but for LCP: Chrome excludes
+ * fully-transparent (opacity:0) elements from Largest Contentful Paint and only
+ * records LCP once they repaint at a visible opacity. The post hero <figure>
+ * carries .stagger-in, so an opacity:0 start made the hero ineligible for LCP
+ * until its fade-in ran — which, behind a busy main thread, pushed LCP to ~6.4s
+ * even though the image had downloaded by ~1.9s. 0.1 is visually indistinguishable
+ * from 0 but keeps every .stagger-in element an LCP candidate from first paint.
+ * (Ref: debugbear.com/blog/opacity-animation-poor-lcp) */
+@keyframes stagger-in {
+  from {
+    opacity: 0.1;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .stagger-in,
+  .stagger-in-delay-1,
+  .stagger-in-delay-2,
+  .stagger-in-delay-3 {
+    animation: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.75in;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    font-size: 12pt;
+  }
+
+  body > header,
+  body > footer,
+  article > nav,
+  section[aria-label='Share this post'],
+  section[aria-labelledby='reaction-heading'],
+  section[aria-labelledby='comments-heading'] form,
+  button {
+    display: none !important;
+  }
+
+  main,
+  article {
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  a[href^='http://localhost']::after,
+  a[href^='https://localhost']::after {
+    content: '';
+  }
+
+  img,
+  figure {
+    break-inside: avoid;
+    max-width: 100% !important;
+  }
+
+  .stagger-in {
+    animation: none !important;
+  }
+}
+
+/* --- Comments: threaded, avatar'd, with a staff badge for staff replies ---
+   Borderless rows separated by space + connector lines (Disqus/GitHub feel)
+   rather than boxed cards. Indentation caps at depth 2 (see comment-section). */
+@layer components {
+  .comment-thread {
+    margin-top: 0.75rem;
+  }
+  .comment-item {
+    margin-top: 1.5rem;
+  }
+  /* Nested replies: indent + a soft vertical connector. */
+  .comment-children {
+    margin-top: 0.25rem;
+    margin-left: 1.2rem;
+    padding-left: 1.3rem;
+    border-left: 1px solid var(--border);
+  }
+  .comment-children--flush {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+  .comment-children .comment-item {
+    margin-top: 1rem;
+  }
+
+  .comment-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .comment-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+  /* Staff replies get the solid brand avatar — distinct at a glance. */
+  .comment-avatar--staff {
+    color: #fff;
+    background: linear-gradient(140deg, var(--primary) 0%, var(--editorial-accent-dark, #294435) 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+  .comment-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .comment-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+  .comment-author {
+    font-weight: 600;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  a.comment-author:hover {
+    color: var(--primary);
+  }
+  .comment-staff-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    color: var(--primary);
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .comment-time {
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+  }
+  .comment-content {
+    margin-top: 0.5rem;
+    white-space: pre-wrap;
+    text-wrap: pretty;
+    line-height: 1.7;
+  }
+  /* Reply toggle — 40px hit area, brand-orange on hover. */
+  .comment-reply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 40px;
+    margin-top: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 120ms ease;
+  }
+  .comment-reply-btn:hover {
+    color: var(--primary);
+  }
+  .comment-reply-btn:focus-visible {
+    outline: none;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--ring);
+  }
+}

@@ -1,0 +1,379 @@
+/* Post editor styles follow Payload's light and dark theme tokens. */
+.post-editor-guide,
+.post-editor-sections {
+  --editor-border: var(--theme-elevation-200);
+  --editor-muted: var(--theme-elevation-650, var(--theme-elevation-700));
+  --editor-tint: color-mix(in srgb, var(--editorial-accent) 8%, var(--theme-elevation-0));
+  min-width: 0;
+}
+
+.post-editor-guide {
+  margin-bottom: 1rem;
+
+  &__button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--editor-border);
+    border-radius: 6px;
+    background: var(--theme-elevation-0);
+    color: var(--theme-text);
+
+    &:hover {
+      background: var(--theme-elevation-100);
+    }
+  }
+
+  &__button--primary {
+    background: var(--theme-elevation-1000);
+    border-color: var(--theme-elevation-1000);
+    color: var(--theme-elevation-0);
+
+    &:hover {
+      background: var(--theme-elevation-850);
+    }
+  }
+
+  &__quiet {
+    border: 0;
+    background: transparent;
+    padding: 0 0.25rem;
+    color: var(--editor-muted);
+
+    &:hover {
+      color: var(--theme-text);
+    }
+  }
+
+  &__skip {
+    border: 0;
+    background: transparent;
+    color: var(--theme-text);
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__card {
+    padding: 0.85rem 1.1rem 1.15rem;
+    border: 1px solid var(--editor-border);
+    border-radius: 9px;
+    background: var(--editor-tint);
+
+    h2 {
+      margin: 0.65rem 0 0.25rem;
+      font-family: var(--font-body);
+      font-size: clamp(1.2rem, 1.5vw, 1.42rem);
+      line-height: 1.35;
+    }
+    h2:focus {
+      outline: none;
+    }
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+
+    p {
+      color: var(--editor-muted);
+      font-size: 0.875rem;
+      margin: 0;
+    }
+  }
+
+  &__help {
+    color: var(--editor-muted);
+    margin: 0;
+    max-width: 65ch;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--editor-border);
+  }
+}
+
+.post-editor-guide__button,
+.post-editor-guide__quiet,
+.post-editor-guide__skip,
+.post-editor-review button {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 600;
+  gap: 0.4rem;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  text-align: center;
+
+  svg {
+    flex: none;
+  }
+}
+
+.post-editor-sections {
+  margin-top: 0.75rem;
+
+  > .tabs-field__tabs-wrap > .tabs-field__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.45rem;
+    padding-inline: var(--gutter-h);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  > .tabs-field__tabs-wrap .tabs-field__tab-button {
+    min-height: 42px;
+    margin: 0;
+    padding-inline: 0.55rem;
+    white-space: nowrap;
+    opacity: 1;
+    color: var(--editor-muted);
+  }
+
+  > .tabs-field__tabs-wrap .tabs-field__tab-button--active {
+    color: var(--theme-text);
+    font-weight: 700;
+
+    &:not(.tabs-field__tab-button--has-error)::after {
+      background: var(--editorial-accent);
+    }
+  }
+
+  .field-description {
+    color: var(--editor-muted);
+  }
+  .field-label:not(.unstyled) {
+    font-weight: 600;
+  }
+  .post-title-field {
+    --admin-title-input-size: clamp(16px, 1.5vw, 1.35rem);
+  }
+}
+
+.post-editor-review {
+  border: 1px solid var(--editor-border);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin-block: 1.25rem 0;
+
+  h2 {
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    align-items: center;
+    border-bottom: 1px solid var(--theme-elevation-100);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.85rem;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-block: 0.25rem;
+  }
+
+  li:last-child {
+    border: 0;
+  }
+
+  &__item {
+    flex: 1 1 12rem;
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  &__value {
+    display: block;
+    color: var(--editor-muted);
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  &__status,
+  &__set {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    color: var(--editor-muted);
+  }
+
+  &__set {
+    gap: 0.3rem;
+  }
+
+  &__required {
+    color: var(--theme-error-700);
+  }
+
+  &__edit {
+    border: 0;
+    background: transparent;
+    color: var(--theme-text);
+    padding: 0 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__footer {
+    border-top: 1px solid var(--editor-border);
+    margin-top: 0.6rem;
+    padding-top: 0.85rem;
+
+    p {
+      color: var(--editor-muted);
+      margin: 0 0 0.55rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    button {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--editor-border);
+      border-radius: 6px;
+      background: var(--theme-elevation-0);
+      color: var(--theme-text);
+
+      &:hover:not(:disabled) {
+        background: var(--theme-elevation-100);
+      }
+
+      &:disabled {
+        color: var(--editor-muted);
+        cursor: default;
+        opacity: 0.6;
+      }
+    }
+
+    .post-editor-review__publish:not(:disabled) {
+      background: var(--theme-elevation-1000);
+      border-color: var(--theme-elevation-1000);
+      color: var(--theme-elevation-0);
+
+      &:hover {
+        background: var(--theme-elevation-850);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-editor-guide__button,
+  .post-editor-guide__quiet,
+  .post-editor-review button {
+    transition: transform 140ms ease-out;
+
+    &:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+  }
+}
+
+.post-editor-guide__button:focus-visible,
+.post-editor-guide__quiet:focus-visible,
+.post-editor-guide__skip:focus-visible,
+.post-editor-review button:focus-visible,
+.post-editor-sections .tabs-field__tab-button:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 2px;
+}
+
+/* Keep the Khmer writing font and visible toolbar on a single writing surface. */
+.post-body-field {
+  --editor-pad: clamp(0.8rem, 2vw, 1.4rem);
+  --editor-gutter: clamp(2.5rem, 4vw, 3.5rem);
+  --editor-leading: 1.85;
+
+  .rich-text-lexical__wrap {
+    border: 1px solid var(--editor-border);
+    border-radius: 8px;
+    background: var(--theme-input-bg, var(--theme-elevation-0));
+  }
+  .rich-text-lexical__wrap:focus-within {
+    border-color: var(--editorial-accent);
+    box-shadow: 0 0 0 1px var(--editorial-accent);
+  }
+  .fixed-toolbar {
+    background: var(--theme-elevation-50);
+    border-bottom: 1px solid var(--editor-border);
+    border-radius: 7px 7px 0 0;
+    z-index: 2;
+  }
+  .ContentEditable__root {
+    min-height: clamp(220px, 35vh, 440px);
+    padding: var(--editor-pad) var(--editor-pad) 2rem;
+    font-family: var(--editorial-admin-khmer-font);
+    font-size: max(16px, 1.1rem);
+    line-height: var(--editor-leading);
+  }
+  :is(.LexicalEditorTheme__paragraph, .LexicalEditorTheme__listItem, .LexicalEditorTheme__quote) {
+    font-size: max(16px, 1.1rem);
+    line-height: var(--editor-leading);
+  }
+  .LexicalEditorTheme__placeholder {
+    color: var(--editor-muted);
+    font-family: var(--editorial-admin-khmer-font);
+    font-size: max(16px, 1.1rem);
+    line-height: var(--editor-leading);
+    top: var(--editor-pad);
+  }
+  .rich-text-lexical--show-gutter .ContentEditable__root {
+    padding-left: var(--editor-gutter);
+  }
+  .rich-text-lexical:not(.rich-text-lexical--show-gutter)
+    .editor
+    > div
+    > .LexicalEditorTheme__placeholder {
+    left: var(--editor-pad);
+  }
+  .rich-text-lexical--show-gutter .editor > div > .LexicalEditorTheme__placeholder {
+    left: var(--editor-gutter);
+  }
+}
+
+/* Save status and editing actions have priority in the post header. */
+.collection-edit:has(.post-editor-sections) .doc-controls__meta > .doc-controls__value-wrap {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  .document-fields:has(.post-editor-sections) {
+    --sidebar-wrap-width: clamp(300px, 27%, 350px);
+    --sidebar-wrap-min-width: 300px;
+  }
+}
+
+/* Keep the account and menu controls reachable beside a long post title. */
+.template-default:has(.post-editor-sections) .app-header {
+  &__wrapper,
+  &__step-nav-wrapper,
+  &__step-nav {
+    min-width: 0;
+  }
+  &__step-nav {
+    max-width: 100%;
+  }
+}

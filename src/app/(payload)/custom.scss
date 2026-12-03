@@ -1,0 +1,837 @@
+@use './post-editor';
+
+/* Custom admin styles. Add overrides here. */
+
+/* --- Social field polish (Promotion tab) --- */
+
+/* Share-image preview: concentric radius (inner = outer − padding) + a soft
+   shadow instead of a hard border, and a pure-black 1px optical outline on the
+   image so the edge reads cleanly on any thumbnail. */
+.share-image-card {
+  background: var(--theme-elevation-0);
+  border-radius: 10px;
+  padding: 6px;
+  max-width: 372px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 1px rgba(0, 0, 0, 0.04);
+}
+.share-image-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+.share-image-help {
+  color: var(--theme-elevation-500);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  text-wrap: pretty;
+}
+.share-image-help .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Actions row: 40px hit areas, baseline-aligned, tactile press on Regenerate. */
+.share-image-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.share-image-actions .btn,
+.share-image-actions a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.share-image-regen {
+  transition: transform 120ms ease;
+}
+.share-image-regen:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.share-image-regen:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Status pills — shared by the share-image message + per-platform results.
+   Tinted background at ~12% of the hue with a readable foreground + a small
+   status dot, instead of bare colored text. */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.status-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.status-pill--posted {
+  color: #1a7f37;
+  background: rgba(26, 127, 55, 0.12);
+}
+.status-pill--failed {
+  color: #cf222e;
+  background: rgba(207, 34, 46, 0.12);
+}
+.status-pill--pending {
+  color: #9a6700;
+  background: rgba(154, 103, 0, 0.12);
+}
+.status-pill--neutral {
+  color: var(--theme-elevation-600);
+  background: var(--theme-elevation-100);
+}
+
+/* Per-platform results table: 40px rows, subtle hover, hairline separators. */
+.social-results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.social-results__row {
+  border-top: 1px solid var(--theme-elevation-150);
+}
+.social-results__row:hover {
+  background: var(--theme-elevation-50);
+}
+.social-results__row td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  vertical-align: middle;
+  min-height: 40px;
+}
+.social-results__platform {
+  font-weight: 600;
+  width: 8rem;
+}
+.social-results__time {
+  color: var(--theme-elevation-500);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.social-results__error {
+  color: #cf222e;
+  text-wrap: pretty;
+}
+.social-results__note {
+  color: var(--theme-elevation-500);
+  display: block;
+  text-wrap: pretty;
+}
+.social-results__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+/* --- Brand accent ---
+   Payload's admin is monochrome by design (primary buttons are near-black), so
+   we add orange only where it reads as brand identity without fighting the
+   system: the active nav item + its indicator. Works on light and dark themes. */
+:root {
+  --editorial-accent: #3c624c;
+  --editorial-admin-khmer-font:
+    'Content', 'Noto Serif Khmer', 'Khmer MN', 'Khmer OS Siemreap', 'Khmer OS Battambang',
+    var(--font-body);
+}
+.nav .nav__link.active {
+  color: var(--editorial-accent);
+}
+.nav .nav__link-indicator {
+  background-color: var(--editorial-accent);
+}
+
+/* Khmer editing typography: Payload's default UI metrics are tight for Khmer
+   ascenders/descenders, especially in dark mode. Keep labels in the default UI
+   face, but give actual article text more size and leading. */
+.collection-edit .doc-header__title {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+.collection-edit .render-title {
+  max-width: 34ch;
+  font-family: var(--editorial-admin-khmer-font);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.72;
+  padding-block: 0.16em 0.22em;
+  text-wrap: balance;
+}
+.collection-edit .field-type.text input#field-title {
+  min-height: 48px;
+  font-family: var(--editorial-admin-khmer-font);
+  font-size: var(--admin-title-input-size, 1.125rem);
+  line-height: 1.75;
+  padding-block: 0.55rem;
+}
+
+/* Keep editorial destinations together above the collection list. */
+.editorial-nav {
+  align-self: stretch;
+  display: grid;
+  gap: 2px;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--theme-elevation-150);
+}
+.editorial-nav__link {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.45rem 0.65rem;
+  min-height: 34px;
+  line-height: 1.35;
+  border-radius: 6px;
+  color: var(--theme-elevation-800);
+  text-decoration: none;
+}
+.editorial-nav__link svg {
+  flex: none;
+}
+@media (hover: hover) {
+  .editorial-nav__link:hover {
+    background: var(--theme-elevation-100);
+  }
+}
+.editorial-nav__link[aria-current='page'] {
+  background: color-mix(in srgb, var(--editorial-accent) 12%, var(--theme-elevation-0));
+  color: var(--theme-text);
+  font-weight: 600;
+}
+.editorial-nav__link[aria-current='page'] svg {
+  color: var(--editorial-accent);
+}
+.editorial-nav__link:focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 1px;
+}
+.editorial-nav__count {
+  margin-inline-start: auto;
+  border-radius: 99px;
+  padding: 0.1rem 0.45rem;
+  background: var(--theme-elevation-150);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+@media (pointer: coarse) {
+  .editorial-nav__link {
+    min-height: 44px;
+  }
+}
+/* The same folder destination is available in EditorialNav. */
+.nav .browse-by-folder-button {
+  display: none;
+}
+
+/* Shared section heading for custom field components — replaces the duplicated
+   inline `fontWeight:600; marginBottom:0.5rem` in ShareImagePreview/SocialResults. */
+.admin-field-heading {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Inline Tags field on Posts: keeps the relationship value but removes the
+   drawer detour for the common "type a new tag and use it now" workflow. */
+.inline-tags-field {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.inline-tags-field__box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-input-bg);
+  padding: 0.35rem 0.45rem;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+.inline-tags-field__box:focus-within {
+  border-color: var(--theme-elevation-400);
+  box-shadow: 0 0 0 1px var(--theme-elevation-400);
+}
+.inline-tags-field__box input {
+  flex: 1 1 12rem;
+  min-width: min(9rem, 100%);
+  min-height: 32px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--theme-text);
+  font: inherit;
+}
+.inline-tags-field__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-800);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 0.25rem 0.35rem 0.25rem 0.75rem;
+}
+.inline-tags-field__chip-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.inline-tags-field__chip button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-elevation-600);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.inline-tags-field__chip button:hover {
+  background: var(--theme-elevation-150);
+  color: var(--theme-text);
+}
+.inline-tags-field__menu {
+  position: absolute;
+  z-index: 20;
+  width: 100%;
+  margin-top: 0.35rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-bg);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.inline-tags-field__menu-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  width: 100%;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-bottom: 1px solid var(--theme-elevation-100);
+  background: transparent;
+  color: var(--theme-text);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+.inline-tags-field__menu-row:last-child {
+  border-bottom: 0;
+}
+.inline-tags-field__menu-row:hover,
+.inline-tags-field__menu-row.is-active {
+  background: var(--theme-elevation-50);
+}
+.inline-tags-field__menu-row.is-muted {
+  color: var(--theme-elevation-500);
+  cursor: default;
+}
+.inline-tags-field__create {
+  color: var(--editorial-accent);
+  font-weight: 600;
+}
+.inline-tags-field__create:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.inline-tags-field__slug {
+  color: var(--theme-elevation-500);
+  font-size: 0.8rem;
+}
+.inline-tags-field__address {
+  margin-top: 0.65rem;
+
+  input {
+    width: min(100%, 22rem);
+    min-height: 40px;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 4px;
+    background: var(--theme-input-bg);
+    color: var(--theme-text);
+    font: inherit;
+    padding: 0.45rem 0.65rem;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--editorial-accent);
+    outline-offset: 2px;
+  }
+}
+.inline-tags-field__address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+.inline-tags-field__error {
+  color: var(--theme-error-700);
+  margin-top: 0.45rem;
+}
+
+.ai-slug-field {
+  margin-bottom: 1.5rem;
+}
+.ai-slug-field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.ai-slug-field__label-row .field-label {
+  margin-bottom: 0.35rem;
+}
+.ai-slug-field__mode {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 999px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-elevation-650);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0 0.5rem;
+}
+.ai-slug-field input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+  color: var(--theme-text);
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+}
+.ai-slug-field input:focus {
+  outline: none;
+  border-color: var(--editorial-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--editorial-accent) 28%, transparent);
+}
+.ai-slug-field input[readonly] {
+  background: var(--theme-elevation-50);
+  color: var(--theme-elevation-650);
+  cursor: default;
+}
+.ai-slug-field input[readonly]:focus {
+  border-color: var(--theme-elevation-150);
+  box-shadow: none;
+}
+.ai-slug-field input[readonly]:focus-visible,
+.ai-slug-field__button:focus-visible,
+.inline-tags-field__chip button:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 2px;
+}
+.ai-slug-field__error {
+  color: var(--theme-error-700);
+  margin: 0.4rem 0 0;
+}
+.ai-slug-field__footer {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.35rem;
+}
+.ai-slug-field__footer .field-description {
+  flex: 1 1 9rem;
+  margin: 0;
+  min-width: 0;
+}
+.ai-slug-field__actions {
+  display: flex;
+  flex: none;
+  gap: 0.5rem;
+}
+.ai-slug-field__button {
+  flex: none;
+  min-height: 32px;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 4px;
+  background: var(--theme-elevation-50);
+  color: var(--theme-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0 0.55rem;
+}
+.ai-slug-field__button:hover:not(:disabled) {
+  background: var(--theme-elevation-100);
+}
+.ai-slug-field__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.seo-geo-generator {
+  margin: 1.15rem 0 1.35rem;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 8px;
+  background: var(--theme-elevation-50);
+  padding: 0.9rem;
+}
+.seo-geo-generator__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.seo-geo-generator__eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--theme-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.seo-geo-generator .field-description {
+  margin-top: 0;
+}
+.seo-geo-generator__button {
+  display: inline-flex;
+  flex: none;
+  min-height: 34px;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--theme-elevation-250);
+  border-radius: 4px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0 0.7rem;
+}
+.seo-geo-generator__button:hover:not(:disabled) {
+  background: var(--theme-elevation-150);
+}
+.seo-geo-generator__button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+.seo-geo-generator__spinner {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid color-mix(in oklab, var(--theme-text) 24%, transparent);
+  border-top-color: var(--theme-text);
+  border-radius: 999px;
+  animation: seo-geo-spin 700ms linear infinite;
+}
+.seo-geo-generator__status {
+  margin: 0.65rem 0 0.85rem;
+  color: var(--theme-elevation-650);
+  font-size: 0.86rem;
+}
+.seo-geo-generator--ready .seo-geo-generator__status {
+  color: #3f8f45;
+}
+.seo-geo-generator--error .seo-geo-generator__status {
+  color: #cf222e;
+}
+.seo-geo-generator__fields {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+.seo-geo-generator__field {
+  display: grid;
+  gap: 0.35rem;
+}
+.seo-geo-generator__label-row {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.seo-geo-generator__count {
+  flex: none;
+  border-radius: 999px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-650);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.32rem 0.5rem;
+  white-space: nowrap;
+}
+.seo-geo-generator__count--ready {
+  background: color-mix(in oklab, #3f8f45 18%, transparent);
+  color: #3f8f45;
+}
+.seo-geo-generator__count--short,
+.seo-geo-generator__count--long {
+  background: color-mix(in oklab, #f59e0b 18%, transparent);
+  color: #f59e0b;
+}
+.seo-geo-generator__count--missing {
+  background: color-mix(in oklab, #cf222e 18%, transparent);
+  color: #cf222e;
+}
+.seo-geo-generator__textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 4px;
+  background: var(--theme-input-bg, var(--theme-elevation-0));
+  color: var(--theme-text);
+  font-family: var(--editorial-admin-khmer-font);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  padding: 0.65rem 0.75rem;
+}
+#seo-meta-description.seo-geo-generator__textarea {
+  min-height: 120px;
+}
+#seo-geo-summary.seo-geo-generator__textarea {
+  min-height: 180px;
+}
+.seo-geo-generator__textarea:focus {
+  outline: none;
+  border-color: var(--editorial-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--editorial-accent) 28%, transparent);
+}
+.seo-geo-generator__help {
+  margin-bottom: 0;
+}
+@media (max-width: 680px) {
+  .seo-geo-generator__header,
+  .seo-geo-generator__label-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@keyframes seo-geo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Evergreen dashboard (/admin/evergreen) ---
+   Card-per-campaign grid. Concentric radii (card 12 / inner 8 / pill 999),
+   soft shadows instead of borders, tabular numerals on every changing number,
+   and the brand orange used only as the progress fill + learned-heat tint. */
+.evergreen-view {
+  max-width: 1100px;
+}
+.evergreen-view__header {
+  margin-bottom: 1.5rem;
+}
+.evergreen-view__header p {
+  color: var(--theme-elevation-500);
+  margin: 0.25rem 0 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.evergreen-view__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--theme-elevation-50);
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: var(--theme-elevation-500);
+}
+.evergreen-view__empty p {
+  margin: 0;
+}
+
+.evergreen-view__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.evergreen-card {
+  background: var(--theme-elevation-0);
+  border-radius: 12px;
+  padding: 1rem 1.25rem 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 1px 1px rgba(0, 0, 0, 0.04);
+}
+.evergreen-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+.evergreen-card__name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.evergreen-card__name:hover {
+  text-decoration: underline;
+}
+.evergreen-card__cadence {
+  color: var(--theme-elevation-500);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.evergreen-card__section {
+  margin-top: 1rem;
+}
+.evergreen-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+.evergreen-card__label {
+  color: var(--theme-elevation-500);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.evergreen-card__value {
+  font-size: 0.9rem;
+}
+.evergreen-card__muted {
+  color: var(--theme-elevation-500);
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+  text-wrap: pretty;
+}
+.evergreen-card .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slim cycle-progress bar — concentric (rounded ends), orange fill. */
+.evergreen-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--theme-elevation-100);
+  overflow: hidden;
+}
+.evergreen-progress__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--editorial-accent);
+  transition: width 200ms ease;
+}
+
+/* Best-times heat strip: one cell per in-window hour, tinted by learned mean. */
+.evergreen-heat {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  margin-top: 0.25rem;
+}
+.evergreen-heat__cell {
+  aspect-ratio: 1 / 1.4;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.evergreen-heat__label {
+  font-size: 0.6rem;
+  color: var(--theme-elevation-600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live "N eligible articles" indicator inside the campaign's Categories field
+   description. The help text sits above it; a small status dot + plain-English
+   count below, with tabular numerals so the number doesn't shift the line as it
+   updates. */
+.evergreen-eligible__help {
+  margin-bottom: 0.45rem;
+}
+.evergreen-eligible {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--theme-elevation-600);
+}
+.evergreen-eligible__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--theme-elevation-300);
+}
+.evergreen-eligible__dot.is-ok {
+  background: #1a7f37;
+}
+.evergreen-eligible__dot.is-zero {
+  background: #9a6700;
+}
+.evergreen-eligible__dot.is-error {
+  background: #cf222e;
+}
+.evergreen-eligible__dot.is-loading {
+  background: var(--theme-elevation-300);
+  animation: evergreen-pulse 1s ease-in-out infinite;
+}
+@keyframes evergreen-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.evergreen-eligible__n {
+  color: var(--theme-elevation-800);
+  font-weight: 600;
+}
+.evergreen-eligible__updating {
+  color: var(--theme-elevation-400);
+}
+
+/* Recent re-shares: reuses .social-results rows; first column is the title. */
+.evergreen-recent__title {
+  font-weight: 500;
+  max-width: 14rem;
+}
+.evergreen-recent__title a {
+  text-decoration: none;
+}
+.evergreen-recent__title a:hover {
+  text-decoration: underline;
+}
+.evergreen-recent__engagement {
+  color: var(--theme-elevation-600);
+  white-space: nowrap;
+}
+.evergreen-recent__link {
+  margin-right: 0.5rem;
+}

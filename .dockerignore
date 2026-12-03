@@ -1,0 +1,27 @@
+node_modules
+.next
+.git
+.github
+.vscode
+.idea
+.env
+.env.*
+!.env.example
+.postgres-data
+coverage
+README.md
+*.log
+.DS_Store
+.claude
+
+
+# Local package cache is not source or runtime data.
+.pnpm-store/
+
+# Downloaded agent documentation is not part of the application.
+.next-docs/
+.payload-docs/
+.payload-docs-index/
+
+# Local uploads and source archives
+.local/

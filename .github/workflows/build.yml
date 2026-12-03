@@ -1,0 +1,73 @@
+name: Build checks
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Drafts are validated when marked ready for review.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    timeout-minutes: 25
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: buildtest
+          POSTGRES_PASSWORD: isolated-build-test
+          POSTGRES_DB: website_test
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U buildtest"
+          --health-interval 5s
+          --health-retries 12
+    env:
+      PAYLOAD_SECRET: isolated-ci-build-only-secret
+      PAYLOAD_DISABLE_DB_PUSH: 'true'
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3051
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.32.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: pnpm
+      - name: Configure the synthetic database URL
+        run: |
+          # Build from test components so the repository secret scanner can still
+          # reject accidentally committed credentialed URLs everywhere.
+          node --input-type=module <<'JS'
+          import { appendFileSync } from 'node:fs';
+          const url = new URL('postgres://localhost:5432/website_test');
+          url.username = 'buildtest';
+          url.password = 'isolated-build-test';
+          appendFileSync(process.env.GITHUB_ENV, `DATABASE_URI=${url.href}\n`);
+          JS
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test:branding
+      - run: pnpm test:build
+      - run: pnpm test:newsletter
+      - run: pnpm test:schema
+      - run: pnpm test:social
+      - run: pnpm test:search
+      - run: pnpm test:localization
+      - run: pnpm lint
+      # Security auditing no longer installs a second dependency tree.
+      # Preserve validation of the Docker dependency stage in this build job.
+      - name: Validate Docker dependency stage
+        run: docker build --target deps --progress=plain .
+      - run: pnpm migrate
+      - run: pnpm check:schema
+      - run: pnpm build
