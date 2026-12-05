@@ -7,7 +7,7 @@ Publish articles and pages from a Payload CMS editor. Gathered Type Website runs
 Clone the repository and open it in your coding agent.
 
 ```sh
-git clone https://github.com/Sastra-Cloud/gathered-type-website.git
+git clone https://github.com/Gathered-Type/gathered-type-website.git
 cd gathered-type-website
 ```
 
