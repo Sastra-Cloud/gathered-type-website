@@ -5,6 +5,7 @@ Start with a fresh clone, your publication name, and the language your readers u
 | App | Fresh checkout | Setup guide |
 | --- | --- | --- |
 | Blog | [Gathered-Type/gathered-type-blog](https://github.com/Gathered-Type/gathered-type-blog) | This guide |
+| Daily Devotional | [Gathered-Type/gathered-type-daily-devotional](https://github.com/Gathered-Type/gathered-type-daily-devotional) | `docs/daily-devotional-setup.md` in Daily Devotional |
 | Shop | [Gathered-Type/gathered-type-shop](https://github.com/Gathered-Type/gathered-type-shop) | README in Shop |
 | Marketing | [Gathered-Type/gathered-type-marketing](https://github.com/Gathered-Type/gathered-type-marketing) | README in Marketing |
 | Insights | [Gathered-Type/gathered-type-insights](https://github.com/Gathered-Type/gathered-type-insights) | README in Insights |
