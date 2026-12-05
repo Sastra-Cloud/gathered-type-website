@@ -3,7 +3,7 @@
 # ============================================================
 # deps — install node_modules from a frozen lockfile
 # ============================================================
-FROM node:22.23.4-bookworm-slim AS deps
+FROM node:26.14.0-bookworm-slim AS deps
 WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
@@ -18,7 +18,7 @@ RUN --mount=type=cache,id=website-pnpm,target=/pnpm/store,sharing=locked \
 # ============================================================
 # builder — compile Next.js (which also runs payload generate:importmap)
 # ============================================================
-FROM node:22.23.4-bookworm-slim AS builder
+FROM node:26.14.0-bookworm-slim AS builder
 WORKDIR /app
 RUN npm install -g pnpm@10.32.1
 
@@ -53,7 +53,7 @@ RUN --mount=type=secret,id=db_uri,env=DATABASE_URI,required=true \
     pnpm migrate && pnpm check:schema && pnpm build
 
 # The runner includes the Payload CLI and migrations.
-FROM node:22.23.4-bookworm-slim AS runner
+FROM node:26.14.0-bookworm-slim AS runner
 WORKDIR /app
 
 ARG NEXT_PUBLIC_SITE_LOCALE
