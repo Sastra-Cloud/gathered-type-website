@@ -5,6 +5,7 @@ Start with two questions. What language do people read? What language do editors
 | App | Where to choose a language | What to give your setup agent |
 | --- | --- | --- |
 | Blog | Set `NEXT_PUBLIC_SITE_LOCALE` for readers. Use `NEXT_PUBLIC_CONTENT_LOCALE` when articles are written in another language and `PAYLOAD_ADMIN_LANGUAGE` for the editor. | `docs/localization.md` in the Blog checkout |
+| Daily Devotional | Set `NEXT_PUBLIC_SITE_LOCALE` for readers. Use `NEXT_PUBLIC_CONTENT_LOCALE` when devotionals are written in another language. Set the same `SITE_TIMEZONE` in the reader and the CMS so each devotional appears on the right day. | `docs/localization.md` in the Daily Devotional checkout |
 | Shop | Enable additional buyer languages with `SHOP_STOREFRONT_LOCALES`. Use `SHOP_STOREFRONT_DEFAULT` for the first visit. Each pack points to the commerce channel that sells the relevant editions. | `docs/storefront-localization.md` in Shop, plus `docs/staff-languages.md` and `docs/pos-languages.md` for operators |
 | Marketing | Select the Ghost publication language in General settings. Choose each campaign or signup form's language independently. Studio staff can use their own interface pack. | `LOCALIZATION.md` and `STUDIO-LANGUAGES.md` in Marketing |
 | Insights | Set `INSIGHTS_UI_LOCALE` to select the dashboard pack for the whole installation, then rebuild. | `locales/README.md` in Insights |
