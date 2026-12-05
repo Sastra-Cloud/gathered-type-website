@@ -4,10 +4,10 @@ Start with a fresh clone, your publication name, and the language your readers u
 
 | App | Fresh checkout | Setup guide |
 | --- | --- | --- |
-| Website | [Sastra-Cloud/gathered-type-website](https://github.com/Sastra-Cloud/gathered-type-website) | This guide |
-| Shop | [Sastra-Cloud/gathered-type-shop](https://github.com/Sastra-Cloud/gathered-type-shop) | README in Shop |
-| Marketing | [Sastra-Cloud/gathered-type-marketing](https://github.com/Sastra-Cloud/gathered-type-marketing) | README in Marketing |
-| Insights | [Sastra-Cloud/gathered-type-insights](https://github.com/Sastra-Cloud/gathered-type-insights) | README in Insights |
+| Website | [Gathered-Type/gathered-type-website](https://github.com/Gathered-Type/gathered-type-website) | This guide |
+| Shop | [Gathered-Type/gathered-type-shop](https://github.com/Gathered-Type/gathered-type-shop) | README in Shop |
+| Marketing | [Gathered-Type/gathered-type-marketing](https://github.com/Gathered-Type/gathered-type-marketing) | README in Marketing |
+| Insights | [Gathered-Type/gathered-type-insights](https://github.com/Gathered-Type/gathered-type-insights) | README in Insights |
 
 Use the [suite language guide](suite-languages.md) when setting up more than one app.
 
