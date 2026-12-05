@@ -108,7 +108,7 @@ function geoModel() {
 }
 
 function appTitle() {
-  return process.env.OPENROUTER_APP_NAME || 'Gathered Type Website'
+  return process.env.OPENROUTER_APP_NAME || 'Gathered Type Blog'
 }
 
 function cleanText(value: unknown, maxLength = MAX_CONTEXT_LENGTH) {

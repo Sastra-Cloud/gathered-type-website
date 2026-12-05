@@ -1,19 +1,19 @@
-# Gathered Type Website
+# Gathered Type Blog
 
-Publish articles and pages from a Payload CMS editor. Gathered Type Website runs with Next.js, PostgreSQL, and filesystem media. A fresh installation has an empty library. Editors can set their own name, artwork, colors, navigation, and reader language.
+Publish articles and pages from a Payload CMS editor. Gathered Type Blog runs with Next.js, PostgreSQL, and filesystem media. A fresh installation has an empty library. Editors can set their own name, artwork, colors, navigation, and reader language.
 
 ## Set up with a coding agent
 
 Clone the repository and open it in your coding agent.
 
 ```sh
-git clone https://github.com/Gathered-Type/gathered-type-website.git
-cd gathered-type-website
+git clone https://github.com/Gathered-Type/gathered-type-blog.git
+cd gathered-type-blog
 ```
 
-> Follow docs/website-setup.md to start a fresh local Gathered Type Website. Ask me for our reader and editor languages. Use an empty local database, filesystem media, and a new local secret. Keep integrations disconnected. Verify the homepage, the first-admin screen, and both health endpoints. Let me enter my own administrator credentials in the browser.
+> Follow docs/blog-setup.md to start a fresh local Gathered Type Blog. Ask me for our reader and editor languages. Use an empty local database, filesystem media, and a new local secret. Keep integrations disconnected. Verify the homepage, the first-admin screen, and both health endpoints. Let me enter my own administrator credentials in the browser.
 
-The [setup guide](docs/website-setup.md) includes commands for running the website yourself, setting your branding, and choosing any companion apps. The [localization guide](docs/localization.md) covers English, Khmer, Spanish, Arabic, and additional translations.
+The [setup guide](docs/blog-setup.md) includes commands for running the blog yourself, setting your branding, and choosing any companion apps. The [localization guide](docs/localization.md) covers English, Khmer, Spanish, Arabic, and additional translations.
 
 ## Development
 

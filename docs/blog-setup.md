@@ -1,10 +1,10 @@
-# Set up your Gathered Type Website
+# Set up your Gathered Type Blog
 
-Start with a fresh clone, your publication name, and the language your readers use. Website works on its own with PostgreSQL and filesystem media.
+Start with a fresh clone, your publication name, and the language your readers use. Blog works on its own with PostgreSQL and filesystem media.
 
 | App | Fresh checkout | Setup guide |
 | --- | --- | --- |
-| Website | [Gathered-Type/gathered-type-website](https://github.com/Gathered-Type/gathered-type-website) | This guide |
+| Blog | [Gathered-Type/gathered-type-blog](https://github.com/Gathered-Type/gathered-type-blog) | This guide |
 | Shop | [Gathered-Type/gathered-type-shop](https://github.com/Gathered-Type/gathered-type-shop) | README in Shop |
 | Marketing | [Gathered-Type/gathered-type-marketing](https://github.com/Gathered-Type/gathered-type-marketing) | README in Marketing |
 | Insights | [Gathered-Type/gathered-type-insights](https://github.com/Gathered-Type/gathered-type-insights) | README in Insights |
@@ -14,7 +14,7 @@ Use the [suite language guide](suite-languages.md) when setting up more than one
 
 ## Give your coding agent this prompt
 
-> Follow this guide to install Gathered Type Website in this checkout. Set up a fresh local database, select free loopback ports, generate a local Payload secret, and start with filesystem media and no integrations. Ask me for our site name and the reader, editorial content, and admin languages. Verify the homepage, admin and health endpoints. Open the first-admin screen so I can enter my credentials in the browser. Show me where to add our own logo, articles and pages. Tell me which services are running and how to stop and restart them.
+> Follow this guide to install Gathered Type Blog in this checkout. Set up a fresh local database, select free loopback ports, generate a local Payload secret, and start with filesystem media and no integrations. Ask me for our site name and the reader, editorial content, and admin languages. Verify the homepage, admin and health endpoints. Open the first-admin screen so I can enter my credentials in the browser. Show me where to add our own logo, articles and pages. Tell me which services are running and how to stop and restart them.
 
 ## Start locally
 
@@ -65,7 +65,7 @@ For a production-mode check, use a separate fresh PostgreSQL database. Run `pnpm
 
 ## Optional integrations
 
-- **Books** use `STRAPI_BASE_URL` and `STRAPI_BOOKS_TOKEN` for your Strapi catalog. When the catalog is disconnected the resource pages have no records. For signup-gated downloads, configure the `NEXT_PUBLIC_DOWNLOAD_*` variables and use the same campaign and consent version in Gathered Type Marketing. The website calls the marketing relay at `/_gathered-type/public/campaigns/<campaign>`.
+- **Books** use `STRAPI_BASE_URL` and `STRAPI_BOOKS_TOKEN` for your Strapi catalog. When the catalog is disconnected the resource pages have no records. For signup-gated downloads, configure the `NEXT_PUBLIC_DOWNLOAD_*` variables and use the same campaign and consent version in Gathered Type Marketing. The blog calls the marketing relay at `/_gathered-type/public/campaigns/<campaign>`.
 - **Newsletter** uses your Ghost publication and Turnstile. See [Ghost newsletter setup](ghost-newsletter.md). **Comments** accept reader submissions only when you configure Turnstile.
 - **Scheduled posts** require a job runner. Generate `PAYLOAD_JOBS_RUN_TOKEN` with `openssl rand -hex 32` and schedule `pnpm jobs:run` against the running app.
 - **S3, analytics, cache purge, AI, and social posting** are optional. Use [the environment template](../.env.example) to identify the settings for each service.
